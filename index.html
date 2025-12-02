@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NahyGold Jewelry - Catálogo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+        }
+
+        .header {
+            background: #000;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .logo {
+            max-width: 300px;
+            margin: 0 auto 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d4af37;
+            font-size: 14px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-banner h1 {
+            font-size: 48px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+        }
+
+        .hero-banner p {
+            font-size: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 20px;
+            background: #1a1a1a;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 30px;
+            color: #000;
+        }
+
+        .feature h3 {
+            color: #d4af37;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 12px 25px;
+            background: #2d2d2d;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: #d4af37;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .catalog {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #2d2d2d;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .product-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 8px;
+        }
+
+        .spec {
+            text-align: center;
+        }
+
+        .spec-label {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-size: 16px;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 28px;
+            color: #d4af37;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 12px;
+            background: #d4af37;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .whatsapp-btn:hover {
+            background: #f4d03f;
+            transform: scale(1.05);
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            padding: 40px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .promo-banner h2 {
+            color: #000;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .promo-banner p {
+            color: #1a1a1a;
+            font-size: 18px;
+        }
+
+        .footer {
+            background: #000;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 3px solid #d4af37;
+        }
+
+        .footer p {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: #d4af37;
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .social-link:hover {
+            transform: scale(1.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1 style="color: #d4af37; font-size: 42px; letter-spacing: 2px;">NG NAHYGOLD</h1>
+            <p style="color: #ccc; font-size: 16px; margin-top: 5px;">JEWELRY</p>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span>Tel:</span>
+                <span>+57 320 5498867</span>
+            </div>
+            <div class="contact-item">
+                <span>Ubicación:</span>
+                <span>Cartagena, Bolívar</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <h1>Colección Exclusiva</h1>
+        <p>Joyería en Oro de la más Alta Calidad</p>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <div class="feature-icon">★</div>
+            <h3>Oro Auténtico</h3>
+            <p>14K y 18K certificado</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">◆</div>
+            <h3>Diseños Únicos</h3>
+            <p>Piezas exclusivas y elegantes</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>Garantía Total</h3>
+            <p>Calidad garantizada</p>
+        </div>
+    </section>
+
+    <div class="categories">
+        <button class="category-btn active" onclick="filterCategory('todo', this)">Todo</button>
+        <button class="category-btn" onclick="filterCategory('collares', this)">Collares</button>
+        <button class="category-btn" onclick="filterCategory('anillos', this)">Anillos</button>
+        <button class="category-btn" onclick="filterCategory('pulseras', this)">Pulseras</button>
+        <button class="category-btn" onclick="filterCategory('aretes', this)">Aretes</button>
+    </div>
+
+    <div class="catalog" id="catalog">
+        <div class="product-card" data-category="collares">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80" alt="Collar Cadena Eslabón Cubano" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Collar Cadena Eslabón Cubano</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">25g</div>
+                    </div>
+                </div>
+                <div class="product-price">$1,850,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Collar Cadena Eslabón Cubano')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="collares">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500&q=80" alt="Collar Corazón Oro Rosa" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Collar Corazón Oro Rosa</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">14K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">8g</div>
+                    </div>
+                </div>
+                <div class="product-price">$1,350,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Collar Corazón Oro Rosa')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="collares">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Collar Cadena Fina Diamantes" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Collar Cadena Fina Diamantes</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">15g</div>
+                    </div>
+                </div>
+                <div class="product-price">$2,100,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Collar Cadena Fina Diamantes')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="anillos">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80" alt="Anillo Solitario Diamante" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Anillo Solitario Diamante</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">4.5g</div>
+                    </div>
+                </div>
+                <div class="product-price">$3,200,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Anillo Solitario Diamante')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="anillos">
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=500&q=80" alt="Anillo Banda Clásica" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Anillo Banda Clásica</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">14K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">6g</div>
+                    </div>
+                </div>
+                <div class="product-price">$950,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Anillo Banda Clásica')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="anillos">
+            <img src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=500&q=80" alt="Anillo Compromiso Triple Diamante" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Anillo Compromiso Triple Diamante</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">5g</div>
+                    </div>
+                </div>
+                <div class="product-price">$3,800,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Anillo Compromiso Triple Diamante')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pulseras">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Pulsera Tenis Diamantes" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Pulsera Tenis Diamantes</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">14K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">12g</div>
+                    </div>
+                </div>
+                <div class="product-price">$2,500,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Pulsera Tenis Diamantes')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pulseras">
+            <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500&q=80" alt="Pulsera Eslabón Grueso" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Pulsera Eslabón Grueso</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">30g</div>
+                    </div>
+                </div>
+                <div class="product-price">$2,950,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Pulsera Eslabón Grueso')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pulseras">
+            <img src="https://images.unsplash.com/photo-1620011869433-8e56d4fc560c?w=500&q=80" alt="Pulsera Delgada Oro Rosa" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Pulsera Delgada Oro Rosa</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">14K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">7g</div>
+                    </div>
+                </div>
+                <div class="product-price">$1,200,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Pulsera Delgada Oro Rosa')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="aretes">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&q=80" alt="Aretes Argolla Grande" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Aretes Argolla Grande</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">6g</div>
+                    </div>
+                </div>
+                <div class="product-price">$980,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Aretes Argolla Grande')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="aretes">
+            <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?w=500&q=80" alt="Aretes Diamante Stud" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Aretes Diamante Stud</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">18K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">3g</div>
+                    </div>
+                </div>
+                <div class="product-price">$1,750,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Aretes Diamante Stud')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="aretes">
+            <img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d?w=500&q=80" alt="Aretes Colgantes Elegantes" class="product-image">
+            <div class="product-info">
+                <h3 class="product-name">Aretes Colgantes Elegantes</h3>
+                <div class="product-specs">
+                    <div class="spec">
+                        <div class="spec-label">Quilates</div>
+                        <div class="spec-value">14K</div>
+                    </div>
+                    <div class="spec">
+                        <div class="spec-label">Peso</div>
+                        <div class="spec-value">5g</div>
+                    </div>
+                </div>
+                <div class="product-price">$1,450,000</div>
+                <button class="whatsapp-btn" onclick="contactWhatsApp('Aretes Colgantes Elegantes')">
+                    Consultar por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="promo-banner">
+        <h2>Oferta Especial</h2>
+        <p>Consulta por nuestras promociones y planes de pago</p>
+    </section>
+
+    <footer class="footer">
+        <p>NAHYGOLD JEWELRY</p>
+        <p>Cartagena, Bolívar - Colombia</p>
+        <p>WhatsApp: +57 320 5498867</p>
+        <div class="social-links">
+            <span class="social-link">f</span>
+            <span class="social-link">i</span>
+            <span class="social-link">w</span>
+        </div>
+        <p style="margin-top: 20px; font-size: 12px; color: #999;">© 2024 NahyGold Jewelry. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function filterCategory(category, button) {
+            var cards = document.querySelectorAll('.product-card');
+            var buttons = document.querySelectorAll('.category-btn');
+            
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            button.classList.add('active');
+            
+            for (var j = 0; j < cards.length; j++) {
+                if (category === 'todo' || cards[j].getAttribute('data-category') === category) {
+                    cards[j].style.display = 'block';
+                } else {
+                    cards[j].style.display = 'none';
+                }
+            }
+        }
+
+        function contactWhatsApp(productName) {
+            var phone = '573205498867';
+            var message = 'Hola! Estoy interesado en: ' + productName;
+            var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
